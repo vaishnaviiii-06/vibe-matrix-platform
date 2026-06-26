@@ -1,0 +1,205 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+// ==========================================
+// DATA CONFIGURATION MATRIX
+// ==========================================
+const PRICING_MATRIX = {
+  currencies: {
+    INR: { symbol: '₹', rate: 84.0 },
+    USD: { symbol: '$', rate: 1.0 },
+    EUR: { symbol: '€', rate: 0.92 }
+  },
+  tiers: [
+    { id: 'starter', name: 'Starter Node', baseUSD: 19 },
+    { id: 'pro', name: 'Pro Core', baseUSD: 49 },
+    { id: 'enterprise', name: 'Enterprise Mesh', baseUSD: 149 }
+  ]
+};
+
+const BENTO_FEATURES = [
+  { id: 0, title: 'Neural Pipeline Execution', desc: 'Isolate operational workflows automatically with zero network degradation.', tech: '99.9% SLA' },
+  { id: 1, title: 'Matrix Infrastructure', desc: 'Scale computing parameters dynamic across multiple geographical cloud nodes.', tech: 'Multi-Region' },
+  { id: 2, title: 'Secure Cryptographic Guard', desc: 'Hardware-accelerated edge shielding encrypting model data in transit.', tech: 'End-to-End' },
+  { id: 3, title: 'Autonomous Engine Optimizer', desc: 'Predictive cache handling minimizes local execution lag below 5ms.', tech: 'Sub-5ms TTI' }
+];
+
+// ==========================================
+// FEATURE 1: ISOLATED PRICING SECTION
+// ==========================================
+export function PricingSection() {
+  const [billingCycle, setBillingCycle] = useState('monthly');
+  const [currency, setCurrency] = useState('USD');
+  
+  const priceRefs = {
+    starter: useRef(null),
+    pro: useRef(null),
+    enterprise: useRef(null)
+  };
+
+  const calculatePrice = (baseUSD, curr, cycle) => {
+    const conversion = PRICING_MATRIX.currencies[curr];
+    let price = baseUSD * conversion.rate;
+    if (cycle === 'annual') {
+      price = price * 0.8; // Strict 20% Annual Discount[cite: 1]
+    }
+    return `${conversion.symbol}${Math.round(price)}`;
+  };
+
+  useEffect(() => {
+    PRICING_MATRIX.tiers.forEach(tier => {
+      if (priceRefs[tier.id].current) {
+        priceRefs[tier.id].current.innerText = calculatePrice(tier.baseUSD, currency, billingCycle);
+      }
+    });
+  }, [currency, billingCycle]);
+
+  return (
+    <section className="py-20 px-6 bg-[#172836] text-[#F1F6F4] border-t border-[#114C5A]">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-center mb-12">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight font-mono text-[#FFC801]">Matrix Pricing</h2>
+            <p className="text-[#D9E8E2] mt-2">Performance-isolated currency adjustments.</p>
+          </div>
+          
+          <div className="flex items-center gap-4 mt-6 md:mt-0">
+            <select 
+              value={currency} 
+              onChange={(e) => setCurrency(e.target.value)}
+              className="bg-[#114C5A] text-[#F1F6F4] px-3 py-2 rounded border border-[#D9E8E2]/20 font-mono focus:outline-none"
+            >
+              {Object.keys(PRICING_MATRIX.currencies).map(curr => (
+                <option key={curr} value={curr}>{curr}</option>
+              ))}
+            </select>
+
+            <div className="flex bg-[#114C5A] p-1 rounded border border-[#D9E8E2]/20">
+              <button 
+                type="button"
+                onClick={() => setBillingCycle('monthly')}
+                className={`px-4 py-1.5 rounded font-medium text-xs transition-all duration-150 ${billingCycle === 'monthly' ? 'bg-[#FF9932] text-[#172836]' : 'text-[#D9E8E2]'}`}
+              >
+                Monthly
+              </button>
+              <button 
+                type="button"
+                onClick={() => setBillingCycle('annual')}
+                className={`px-4 py-1.5 rounded font-medium text-xs transition-all duration-150 ${billingCycle === 'annual' ? 'bg-[#FF9932] text-[#172836]' : 'text-[#D9E8E2]'}`}
+              >
+                Annual (-20%)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {PRICING_MATRIX.tiers.map((tier) => (
+            <div key={tier.id} className="bg-[#114C5A]/40 border border-[#D9E8E2]/10 p-8 rounded-xl flex flex-col justify-between hover:border-[#FF9932]/40 transition-all duration-200">
+              <div>
+                <h3 className="text-xl font-bold font-mono text-[#F1F6F4]">{tier.name}</h3>
+                <div className="my-6">
+                  <span ref={priceRefs[tier.id]} className="text-4xl font-extrabold font-mono text-[#FFC801]">
+                    {calculatePrice(tier.baseUSD, currency, billingCycle)}
+                  </span>
+                  <span className="text-[#D9E8E2]/60 text-sm"> / {billingCycle}</span>
+                </div>
+              </div>
+              <button type="button" className="w-full mt-6 bg-[#FFC801] text-[#172836] py-3 rounded-lg font-bold font-mono hover:bg-[#FF9932] transition-colors duration-150">
+                Deploy Core
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ==========================================
+// FEATURE 2: BENTO TO ACCORDION SECTION
+// ==========================================
+export function BentoAccordionFeature() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <section className="py-20 px-6 bg-[#172836] text-[#F1F6F4]">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <span className="text-xs tracking-widest uppercase text-[#FF9932] font-mono">Platform Core</span>
+          <h2 className="text-3xl font-bold font-mono mt-2 text-[#F1F6F4]">Engineered Architecture</h2>
+        </div>
+
+        {/* DESKTOP BENTO GRID */}
+        <div className="hidden md:grid grid-cols-3 gap-6 auto-rows-[220px]">
+          <div 
+            onMouseEnter={() => setActiveIndex(0)}
+            className={`col-span-2 row-span-2 p-8 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${activeIndex === 0 ? 'bg-[#114C5A] border-[#FFC801]' : 'bg-[#114C5A]/30 border-[#D9E8E2]/10'}`}
+          >
+            <div>
+              <span className="font-mono text-xs text-[#FFC801]">{BENTO_FEATURES[0].tech}</span>
+              <h3 className="text-2xl font-bold font-mono mt-4">{BENTO_FEATURES[0].title}</h3>
+            </div>
+            <p className="text-[#D9E8E2]/80 text-sm max-w-md">{BENTO_FEATURES[0].desc}</p>
+          </div>
+
+          <div 
+            onMouseEnter={() => setActiveIndex(1)}
+            className={`p-6 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${activeIndex === 1 ? 'bg-[#114C5A] border-[#FFC801]' : 'bg-[#114C5A]/30 border-[#D9E8E2]/10'}`}
+          >
+            <h3 className="text-lg font-bold font-mono">{BENTO_FEATURES[1].title}</h3>
+            <span className="font-mono text-xs text-[#FF9932]">{BENTO_FEATURES[1].tech}</span>
+          </div>
+
+          <div 
+            onMouseEnter={() => setActiveIndex(2)}
+            className={`p-6 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${activeIndex === 2 ? 'bg-[#114C5A] border-[#FFC801]' : 'bg-[#114C5A]/30 border-[#D9E8E2]/10'}`}
+          >
+            <h3 className="text-lg font-bold font-mono">{BENTO_FEATURES[2].title}</h3>
+            <span className="font-mono text-xs text-[#FF9932]">{BENTO_FEATURES[2].tech}</span>
+          </div>
+
+          <div 
+            onMouseEnter={() => setActiveIndex(3)}
+            className={`col-span-2 p-6 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between ${activeIndex === 3 ? 'bg-[#114C5A] border-[#FFC801]' : 'bg-[#114C5A]/30 border-[#D9E8E2]/10'}`}
+          >
+            <div className="max-w-sm">
+              <h3 className="text-lg font-bold font-mono">{BENTO_FEATURES[3].title}</h3>
+              <p className="text-[#D9E8E2]/60 text-xs mt-1">{BENTO_FEATURES[3].desc}</p>
+            </div>
+            <span className="font-mono text-xs text-[#FFC801] mt-3 md:mt-0">{BENTO_FEATURES[3].tech}</span>
+          </div>
+        </div>
+
+        {/* MOBILE ACCORDION */}
+        <div className="block md:hidden space-y-4">
+          {BENTO_FEATURES.map((item) => {
+            const isOpen = activeIndex === item.id;
+            return (
+              <div key={item.id} className="border border-[#D9E8E2]/10 rounded-xl overflow-hidden bg-[#114C5A]/20">
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(item.id)}
+                  className="w-full p-5 text-left flex justify-between items-center bg-[#114C5A]/40 font-mono text-sm"
+                >
+                  <span className={isOpen ? 'text-[#FFC801] font-bold' : 'text-[#F1F6F4]'}>{item.title}</span>
+                  <span className="text-xs text-[#FF9932]">{isOpen ? '−' : '+'}</span>
+                </button>
+                <div 
+                  className="transition-all duration-300 ease-in-out overflow-hidden"
+                  style={{ maxHeight: isOpen ? '160px' : '0px', opacity: isOpen ? 1 : 0 }}
+                >
+                  <div className="p-5 border-t border-[#D9E8E2]/5 text-xs text-[#D9E8E2]/80 space-y-2">
+                    <p>{item.desc}</p>
+                    <div className="inline-block bg-[#114C5A] px-2 py-1 rounded text-[#FFC801] font-mono text-[10px]">
+                      {item.tech}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

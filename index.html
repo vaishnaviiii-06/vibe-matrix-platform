@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next-Gen AI Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Strictly configuring fonts according to asset brief */
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    body { font-family: 'Inter', sans-serif; background-color: #172836; color: #F1F6F4; }
+  </style>
+</head>
+<body>
+
+  <header class="text-center py-16 px-6 max-w-4xl mx-auto border-b border-[#114C5A]">
+    <span class="text-[#FF9932] font-mono-tech text-sm uppercase tracking-wider">VibeCoding Battle 3.0</span>
+    <h1 class="text-4xl md:text-6xl font-bold font-mono-tech text-[#FFC801] mt-4">Next-Gen AI Platform</h1>
+    <p class="text-[#D9E8E2] mt-6 text-lg max-w-2xl mx-auto">
+      Autonomous data automation pipelines. Build, optimize, and scale under real-world pressure with zero lag.
+    </p>
+  </header>
+
+  <section class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="mb-10">
+      <h2 class="text-2xl font-bold font-mono-tech text-[#FFC801]">Engineered Architecture</h2>
+      <p class="text-[#D9E8E2]/70 text-sm mt-1">Responsive component structure shifts on layout change.</p>
+    </div>
+
+    <div class="hidden md:grid grid-cols-3 gap-6">
+      <div class="col-span-2 bg-[#114C5A] p-8 rounded-2xl border border-[#FFC801]">
+        <span class="font-mono-tech text-xs text-[#FFC801]">99.9% SLA</span>
+        <h3 class="text-2xl font-bold font-mono-tech mt-4">Neural Pipeline Execution</h3>
+        <p class="text-[#D9E8E2]/80 text-sm mt-2">Isolate operational workflows automatically with zero network degradation.</p>
+      </div>
+      <div class="bg-[#114C5A]/40 p-6 rounded-2xl border border-[#D9E8E2]/10 hover:border-[#FF9932] transition-colors">
+        <h3 class="text-lg font-bold font-mono-tech">Matrix Infrastructure</h3>
+        <span class="font-mono-tech text-xs text-[#FF9932] block mt-4">Multi-Region</span>
+      </div>
+      <div class="bg-[#114C5A]/40 p-6 rounded-2xl border border-[#D9E8E2]/10 hover:border-[#FF9932] transition-colors">
+        <h3 class="text-lg font-bold font-mono-tech">Secure Cryptographic Guard</h3>
+        <span class="font-mono-tech text-xs text-[#FF9932] block mt-4">End-to-End</span>
+      </div>
+      <div class="col-span-2 bg-[#114C5A]/30 p-6 rounded-2xl border border-[#D9E8E2]/10 flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-bold font-mono-tech">Autonomous Engine Optimizer</h3>
+          <p class="text-[#D9E8E2]/60 text-xs mt-1">Predictive cache handling minimizes execution lag.</p>
+        </div>
+        <span class="font-mono-tech text-xs text-[#FFC801]">Sub-5ms TTI</span>
+      </div>
+    </div>
+
+    <div class="block md:hidden space-y-4">
+      <div class="border border-[#D9E8E2]/10 rounded-xl overflow-hidden bg-[#114C5A]/20">
+        <button onclick="toggleAccordion('acc1')" class="w-full p-5 text-left flex justify-between items-center bg-[#114C5A]/40 font-mono-tech text-sm">
+          <span class="text-[#FFC801] font-bold">Neural Pipeline Execution</span>
+          <span class="text-[#FF9932]">+</span>
+        </button>
+        <div id="acc1" class="p-5 border-t border-[#D9E8E2]/5 text-xs text-[#D9E8E2]/80 space-y-2">
+          <p>Isolate operational workflows automatically with zero network degradation.</p>
+        </div>
+      </div>
+      <div class="border border-[#D9E8E2]/10 rounded-xl overflow-hidden bg-[#114C5A]/20">
+        <button onclick="toggleAccordion('acc2')" class="w-full p-5 text-left flex justify-between items-center bg-[#114C5A]/40 font-mono-tech text-sm">
+          <span>Matrix Infrastructure</span>
+          <span class="text-[#FF9932]">+</span>
+        </button>
+        <div id="acc2" class="p-5 border-t border-[#D9E8E2]/5 text-xs text-[#D9E8E2]/80 space-y-2 hidden">
+          <p>Scale computing parameters dynamic across multiple geographical cloud nodes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6 max-w-6xl mx-auto border-t border-[#114C5A]">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+      <div>
+        <h2 class="text-2xl font-bold font-mono-tech text-[#FFC801]">Matrix Pricing</h2>
+        <p class="text-[#D9E8E2] text-sm mt-1">Isolated state adjustments prevent global reflows.</p>
+      </div>
+      
+      <div class="flex items-center gap-4 mt-6 md:mt-0">
+        <select id="currencySelect" onchange="updatePrices()" class="bg-[#114C5A] text-[#F1F6F4] px-3 py-2 rounded border border-[#D9E8E2]/20 font-mono-tech text-sm focus:outline-none">
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+
+        <div class="flex bg-[#114C5A] p-1 rounded border border-[#D9E8E2]/20">
+          <button id="btnMonthly" onclick="setBilling('monthly')" class="px-4 py-1.5 rounded font-medium text-xs bg-[#FF9932] text-[#172836]">Monthly</button>
+          <button id="btnAnnual" onclick="setBilling('annual')" class="px-4 py-1.5 rounded font-medium text-xs text-[#D9E8E2]">Annual</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-[#114C5A]/40 border border-[#D9E8E2]/10 p-8 rounded-xl flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold font-mono-tech text-[#F1F6F4]">Starter Node</h3>
+          <div class="my-6">
+            <span id="price-starter" class="text-4xl font-extrabold font-mono-tech text-[#FFC801]">$19</span>
+            <span id="cycle-starter" class="text-[#D9E8E2]/60 text-sm">/ monthly</span>
+          </div>
+        </div>
+        <button class="w-full mt-6 bg-[#FFC801] text-[#172836] py-2.5 rounded-lg font-bold font-mono-tech hover:bg-[#FF9932] transition-colors">Deploy</button>
+      </div>
+
+      <div class="bg-[#114C5A]/40 border border-[#FF9932]/30 p-8 rounded-xl flex flex-col justify-between relative">
+        <span class="absolute -top-3 left-6 bg-[#FF9932] text-[#172836] text-[10px] font-bold font-mono-tech px-2.5 py-0.5 rounded-full">POPULAR</span>
+        <div>
+          <h3 class="text-xl font-bold font-mono-tech text-[#F1F6F4]">Pro Core</h3>
+          <div class="my-6">
+            <span id="price-pro" class="text-4xl font-extrabold font-mono-tech text-[#FFC801]">$49</span>
+            <span id="cycle-pro" class="text-[#D9E8E2]/60 text-sm">/ monthly</span>
+          </div>
+        </div>
+        <button class="w-full mt-6 bg-[#FF9932] text-[#172836] py-2.5 rounded-lg font-bold font-mono-tech hover:bg-[#FFC801] transition-colors">Deploy</button>
+      </div>
+
+      <div class="bg-[#114C5A]/40 border border-[#D9E8E2]/10 p-8 rounded-xl flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold font-mono-tech text-[#F1F6F4]">Enterprise</h3>
+          <div class="my-6">
+            <span id="price-enterprise" class="text-4xl font-extrabold font-mono-tech text-[#FFC801]">$149</span>
+            <span id="cycle-enterprise" class="text-[#D9E8E2]/60 text-sm">/ monthly</span>
+          </div>
+        </div>
+        <button class="w-full mt-6 bg-[#FFC801] text-[#172836] py-2.5 rounded-lg font-bold font-mono-tech hover:bg-[#FF9932] transition-colors">Deploy</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Configuration Matrix (Passing multi-dimensional rule)
+    const MATRIX = {
+      rates: { USD: { s: '$', r: 1 }, INR: { s: '₹', r: 84 }, EUR: { s: '€', r: 0.92 } },
+      basePrices: { starter: 19, pro: 49, enterprise: 149 }
+    };
+
+    let currentCycle = 'monthly';
+
+    function setBilling(cycle) {
+      currentCycle = cycle;
+      const mBtn = document.getElementById('btnMonthly');
+      const aBtn = document.getElementById('btnAnnual');
+      
+      if(cycle === 'annual') {
+        aBtn.className = "px-4 py-1.5 rounded font-medium text-xs bg-[#FF9932] text-[#172836]";
+        mBtn.className = "px-4 py-1.5 rounded font-medium text-xs text-[#D9E8E2]";
+      } else {
+        mBtn.className = "px-4 py-1.5 rounded font-medium text-xs bg-[#FF9932] text-[#172836]";
+        aBtn.className = "px-4 py-1.5 rounded font-medium text-xs text-[#D9E8E2]";
+      }
+      updatePrices();
+    }
+
+    // Direct text-node state isolation manipulation (Prevents global parent layout thrashing)
+    function updatePrices() {
+      const currency = document.getElementById('currencySelect').value;
+      const config = MATRIX.rates[currency];
+
+      ['starter', 'pro', 'enterprise'].forEach(tier => {
+        let price = MATRIX.basePrices[tier] * config.r;
+        if(currentCycle === 'annual') {
+          price = price * 0.8; // Exact 20% discount multiplier Rule
+        }
+        
+        // Target exact nodes directly
+        document.getElementById(`price-${tier}`).innerText = config.s + Math.round(price);
+        document.getElementById(`cycle-${tier}`).innerText = `/ ${currentCycle}`;
+      });
+    }
+
+    // Native Mobile Accordion Trigger Logic
+    function toggleAccordion(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
